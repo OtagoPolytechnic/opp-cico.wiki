@@ -102,4 +102,32 @@ Run this command to see if it worked.
 You should get this message.
   
   Hi AstinT! You've successfully authenticated, but GitHub does not provide shell access.
+
+== Finishing up
+
+We are now ready to see if all this setting up is going to work! We can test this by creating your first rails app!
+
+  # Using PostgreSQL
+  rails new myapp -d postgresql
+
+Rails will automatically create everything you need to get started. Give it some time.
+
+Next you will want to move into the root of your rails app.
+
+  # Move into the application directory
+  cd myapp
+
+Move into the config folder. Here you will find a database.yml file that will need to be configured with the PostgreSQL user we created and the password associated to this user.
+
+Now move back into the root of your rails app and run this command to create the database.
+
+  # Create the database
+  rake db:create
+
+We are now ready to launch your rails app.
+
+  rails server
+
+If everything has gone to plan so far you should be able to find your app at http://localhost:3000.
+
   
