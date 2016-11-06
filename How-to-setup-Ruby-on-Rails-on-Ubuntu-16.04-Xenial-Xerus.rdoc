@@ -1,6 +1,6 @@
 == Overview
 
-This README will explain the steps you need to take to install a Ruby on Rails development enviroment on an Ubuntu 16.04 Xenial Xerus machine. These commands may also work on other versions of Linux but its not guaranteed.
+This tutorial will explain the steps you need to take to install a Ruby on Rails development environment on an Ubuntu 16.04 Xenial Xerus machine. These commands may also work on other versions of Linux but its not guaranteed.
 
 The reason I recommend you develop on a Linux machine is because when you are ready to deploy your app to the internet, 99.9% of the time you will be running it on a Linux server. So it helps if you develop on Linux, that way it will be guaranteed to work on a Linux server.
 
@@ -37,29 +37,6 @@ rbenv users need to run the rehash command after installing bundler.
   
   rbenv rehash
   
-== Configuring Git
-
-Using Git is an essential part of developing and every developer should have this skill nailed down. If you don't have a GitHub account, make sure you register here[https://github.com/join?source=header-home].
-
-Replace my name and email address in the following steps with the ones you used for your Github account.
-  
-  git config --global color.ui true
-  git config --global user.name "YOUR NAME"
-  git config --global user.email "YOUR@EMAIL.com"
-  ssh-keygen -t rsa -b 4096 -C "YOUR@EMAIL.com"
-
-Next we want to take the newly generated SSH key and add it to your GitHub account. This will allow you to use SSH to pull and push your repoistory. You want to copy and paste the output of the following command and paste it here[https://github.com/settings/ssh].
-
-  cat ~/.ssh/id_rsa.pub
-
-Run this command to see if it worked.
-  
-  ssh -T git@github.com
-  
-You should get this message.
-  
-  Hi AstinT! You've successfully authenticated, but GitHub does not provide shell access.
-  
 == Installing Rails
 
 The next step is to install a JavaScript runtime like NodeJS that will allow us to use Coffeescript and the Asset Pipeline in Rails.
@@ -83,4 +60,46 @@ We can easily check everything has been installed correctly by running this comm
   # Rails 4.2.6
   
 If you get a different result for some reason, it means your environment may not be setup properly.
+
+== Setting Up PostgreSQL
+
+We are going to use a PostgreSQL database with out Rails app as it is a solid database to use and has some better features when we want to move our app to production. We will install PostgreSQL using an apt-key.
+
+  sudo sh -c "echo 'deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main' > /etc/apt/sources.list.d/pgdg.list"
+  wget --quiet -O - http://apt.postgresql.org/pub/repos/apt/ACCC4CF8.asc | sudo apt-key add -
+  sudo apt-get update
+  sudo apt-get install postgresql-common
+  sudo apt-get install postgresql-9.5 libpq-dev
+
+It is good practice to make our own user for PostgreSQL.
+
+  sudo -u postgres createuser "YOUR USERNAME HERE" -s
+
+Now we will login in with the default PostgreSQL user and set the password of the new account we just created.
+
+  sudo -u postgres psql
+  postgres=# \password "YOUR USERNAME HERE"
+
+== Configuring Git
+
+Using Git is an essential part of developing and every developer should have this skill nailed down. If you don't have a GitHub account, make sure you register here[https://github.com/join?source=header-home].
+
+Replace my name and email address in the following steps with the ones you used for your Github account.
+  
+  git config --global color.ui true
+  git config --global user.name "YOUR NAME"
+  git config --global user.email "YOUR@EMAIL.com"
+  ssh-keygen -t rsa -b 4096 -C "YOUR@EMAIL.com"
+
+Next we want to take the newly generated SSH key and add it to your GitHub account. This will allow you to use SSH to pull and push your repoistory. You want to copy and paste the output of the following command and paste it here[https://github.com/settings/ssh].
+
+  cat ~/.ssh/id_rsa.pub
+
+Run this command to see if it worked.
+  
+  ssh -T git@github.com
+  
+You should get this message.
+  
+  Hi AstinT! You've successfully authenticated, but GitHub does not provide shell access.
   
