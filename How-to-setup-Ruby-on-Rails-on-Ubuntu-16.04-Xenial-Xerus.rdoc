@@ -80,29 +80,6 @@ Now we will login in with the default PostgreSQL user and set the password of th
   sudo -u postgres psql
   postgres=# \password "YOUR USERNAME HERE"
 
-== Configuring Git
-
-Using Git is an essential part of developing and every developer should have this skill nailed down. If you don't have a GitHub account, make sure you register here[https://github.com/join?source=header-home].
-
-Replace my name and email address in the following steps with the ones you used for your Github account.
-  
-  git config --global color.ui true
-  git config --global user.name "YOUR NAME"
-  git config --global user.email "YOUR@EMAIL.com"
-  ssh-keygen -t rsa -b 4096 -C "YOUR@EMAIL.com"
-
-Next we want to take the newly generated SSH key and add it to your GitHub account. This will allow you to use SSH to pull and push your repoistory. You want to copy and paste the output of the following command and paste it here[https://github.com/settings/ssh].
-
-  cat ~/.ssh/id_rsa.pub
-
-Run this command to see if it worked.
-  
-  ssh -T git@github.com
-  
-You should get this message.
-  
-  Hi AstinT! You've successfully authenticated, but GitHub does not provide shell access.
-
 == Finishing up
 
 We are now ready to see if all this setting up is going to work! We can test this by creating your first rails app!
@@ -129,5 +106,9 @@ We are now ready to launch your rails app.
   rails server
 
 If everything has gone to plan so far you should be able to find your app at http://localhost:3000.
+
+== Next Steps
+
+Congratulations for setting up your Rails environment. The next step is to configure Git and clone the current code base of Cico and start developing! You can find a tutorial for this here.
 
   
