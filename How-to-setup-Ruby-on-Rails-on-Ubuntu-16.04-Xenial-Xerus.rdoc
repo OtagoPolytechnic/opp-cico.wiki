@@ -109,6 +109,6 @@ If everything has gone to plan so far you should be able to find your app at htt
 
 == Next Steps
 
-Congratulations for setting up your Rails environment. The next step is to configure Git and clone the current code base of Cico and start developing! You can find a tutorial for this here.
+Congratulations for setting up your Rails environment. The next step is to configure Git and clone the current code base of Cico and start developing! You can find a tutorial for this here[https://github.com/OtagoPolytechnic/opp-cico/wiki/Configure-Git-and-Clone-Cico].
 
   
