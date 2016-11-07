@@ -35,10 +35,10 @@ Here is a list of things you will have to do before running CICO.
 
 * Configure the config/database.yml file with you own PostgreSQL user.
 * Generate a secret token and add it to the config/secrets.yml file.
-* Run rake db:create to create the database.
-* Run rake db:migrate to get your database setup with the necessary tables.
-* Run rake db:seed to insert some test data in the database.
+* Run +rake db:create+ to create the database.
+* Run +rake db:migrate+ to get your database setup with the necessary tables.
+* Run +rake db:seed+ to insert some test data in the database.
 
-Finally you should be ready to start the server with this command rails server.
+Finally you should be ready to start the server with this command +rails server+.
 
 You will find the CICO at http://localhost:3000.
