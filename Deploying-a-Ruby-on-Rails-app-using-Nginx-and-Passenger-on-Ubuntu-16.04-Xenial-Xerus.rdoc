@@ -123,6 +123,8 @@ Now we will login in with the default PostgreSQL user and set the password of th
   sudo -u postgres psql
   postgres=# \password "YOUR USERNAME HERE"
 
+Now you will want to locate your pg_hba.conf at /etc/postgresql/9.5/main/ and use nano to edit it. In the conf file you will want to change all lines that say +peer+ to +trust+. This allows the rails app to access your database.
+
 == Installing Nginx and Passenger
 
 These commands will install Passenger + Nginx through Phusion's APT repository.
