@@ -80,6 +80,8 @@ Now we will login in with the default PostgreSQL user and set the password of th
   sudo -u postgres psql
   postgres=# \password "YOUR USERNAME HERE"
 
+Now you will want to locate your pg_hba.conf. 
+
 == Finishing up
 
 We are now ready to see if all this setting up is going to work! We can test this by creating your first rails app!
