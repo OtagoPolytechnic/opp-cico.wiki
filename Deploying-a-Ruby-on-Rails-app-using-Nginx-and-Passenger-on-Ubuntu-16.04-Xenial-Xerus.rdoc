@@ -201,10 +201,61 @@ Just add your PostgreSQL username and password that we created earlier to the da
 After that we need to run this command and add it to the production section of the secrets.yml
 
   bundle exec rake secret
-
+  nano config/secrets.yml
 
 To prevent other users on the system from reading sensitive information belonging to your app, let's tighten the security on the configuration directory and the database directory.
 
   chmod 700 config db
   chmod 600 config/database.yml config/secrets.yml
+
+== Compile Rails assets and run migrations
+
+Now we will want to compile assets such as scss and JavaScript files, and run database migrations to the production database.
+
+  rake db:create RAILS_ENV=production
+  bundle exec rake assets:precompile db:migrate RAILS_ENV=production
+
+== Configure Nginx and Passenger
+
+Now we need to tell Passenger which ruby command it should use to run the app. Use this command to find it and copy the file path after +Command:+.
+
+  passenger-config about ruby-command
+
+== Edit Nginx configuration file
+
+We need to create an Nginx config file so Nginx knows how to run the app.
+
+  cd /etc/nginx/sites-enabled/
+  touch cico.conf
+  nano cico.conf
+
+Put this inside the file.
+
+  server {
+    listen 80;
+    server_name yourserver.com;
+
+    # Tell Nginx and Passenger where your app's 'public' directory is
+    root /var/www/myapp/code/public;
+
+    # Turn on Passenger
+    passenger_enabled on;
+    passenger_ruby /path-to-ruby;
+  }
+
+* Replace server name with the ip address of your server.
+* Paste the path to the public directory of your rails app.
+* Paste the ruby command file path we copied before into the passenger_ruby section.
+
+When you are done, restart Nginx
+  
+  sudo service nginx restart
+
+You should now be able to find your web app at the server's ip address just by pasting the ip into your web browser.
+
+The next steps would be to give your server a domain name.
+
+
+
+
 
