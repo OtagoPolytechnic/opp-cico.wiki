@@ -6,7 +6,7 @@ This tutorial will explain the steps you need to take to deploy a Ruby On Rails 
 
 1. Login to your AWS-Management-Console[https://console.aws.amazon.com] and choose EC2.
 2. Click on Launch Instance.
-3. Find and select Ubuntu Server 16.04 LTS.
+3. Find and select Ubuntu Server 16.04 LTS. Click next.
 4. Find and select t2.micro. The micro server is provides enough resources for our needs.
 5. You can skip over _Configure_ _Instance_ _Details_ and _Add_ _Storage_. The defaults are fine.
 6. Next we are asked to fill out a value for the key _Name_. In the value section give your server a name.
@@ -167,9 +167,9 @@ Nginx updates, Passenger updates and system updates are delivered through the AP
 
 == Configure Git
 
-Now we need to configure Git so we can pull down the code. You find out how to do this here[https://github.com/settings/ssh]. The steps are exactly the same.
+Now we need to configure Git so we can pull down the code. You find out how to do this here[https://github.com/OtagoPolytechnic/opp-cico/wiki/Configuring-Git]. The steps are exactly the same.
 
-== Deploying the app
+== Cloning the app
 
 You need to pick a location in which to permanently store your application's code. A good location is /var/www/APP_NAME. Let us create that directory.
 
@@ -182,3 +182,29 @@ Now let us pull the code from Git:
   git clone git@github.com:OtagoPolytechnic/opp-cico.git
 
 Your app's code now lives on the server at +/var/www/opp-cico/code+.
+
+== Install app dependencies
+
+Now we need to install the app dependencies
+
+  cd /var/www/cicoapp/opp-cico/cico
+  bundle install --deployment --without development test
+
+== Configure database and secrets
+
+Now we need to configure the database.yml and secrets.yml files. You will find example files in the config folder.
+
+Just add your PostgreSQL username and password that we created earlier to the database.yml file.
+
+  nano config/database.yml
+
+After that we need to run this command and add it to the production section of the secrets.yml
+
+  bundle exec rake secret
+
+
+To prevent other users on the system from reading sensitive information belonging to your app, let's tighten the security on the configuration directory and the database directory.
+
+  chmod 700 config db
+  chmod 600 config/database.yml config/secrets.yml
+
