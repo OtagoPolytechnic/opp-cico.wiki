@@ -1,6 +1,6 @@
 == Cloning CICO
 
-Now you have configure your Git with an SSH key you are ready to clone the CICO repository to your local machine. Before doing this make sure you have been added as a contributor to the CICO repository or else you want be able to commit and push your code.
+Now you have configure your Git with an SSH key you are ready to clone the CICO repository to your local machine. Before doing this make sure you have been added as a contributor to the CICO repository or else you won't be able to commit and push your code.
 
   git clone git@github.com:OtagoPolytechnic/opp-cico.git
 
